@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация</title>
+</head>
+<body>
+  <h2>Регистрация</h2>
+  <?php if (!empty($_GET['error'])): ?>
+    <p>
+      <?php
+        $errors = [
+          'exists'   => 'Такой логин уже занят',
+          'mismatch' => 'Пароли не совпадают',
+          'empty'    => 'Заполните все поля',
+        ];
+        echo $errors[$_GET['error']] ?? 'Ошибка';
+      ?>
+    </p>
+  <?php endif; ?>
+  <form method="POST" action="register.php">
+    <label>Логин: <input type="text" name="login" required></label><br><br>
+    <label>Email: <input type="email" name="email" required></label><br><br>
+    <label>Пароль: <input type="password" name="password" required></label><br><br>
+    <label>Подтверждение пароля: <input type="password" name="confirm" required></label><br><br>
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+  <br>
+  <a href="index.html">Уже есть аккаунт? Войти</a>
+</body>
+</html>
